@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Perkenalan Diri</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+            box-sizing: border-box;
+            border: 1px solid gray;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 30px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #hasil {
+            display: none;
+        }
+
+        #materi {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e8f4ff;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        #materi h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        #materi h3 {
+            color: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HALAMAN AWAL -->
+
+    <div class="box" id="form">
+
+        <h1>👋 Welcome</h1>
+
+        <p>Silakan isi data diri kamu</p>
+
+        <input type="text" id="nama" placeholder="Nama">
+
+        <input type="text" id="kelas" placeholder="Kelas">
+
+        <input type="text" id="pelajaran" placeholder="Mata Pelajaran">
+
+        <br><br>
+
+        <button id="tombolMulai">Mulai</button>
+
+    </div>
+
+
+    <!-- HALAMAN HASIL -->
+
+    <div class="box" id="hasil">
+
+        <h1>🎉 Selamat Datang!</h1>
+
+        <p>Selamat datang di website pembelajaran.</p>
+
+        <hr>
+
+        <p>
+            <b>Nama:</b>
+            <span id="tampilNama"></span>
+        </p>
+
+        <p>
+            <b>Kelas:</b>
+            <span id="tampilKelas"></span>
+        </p>
+
+        <p>
+            <b>Mata Pelajaran:</b>
+            <span id="tampilPelajaran"></span>
+        </p>
+
+        <div id="materi">
+
+            <h2>📚 Materi Pembelajaran</h2>
+
+            <div id="isiMateri"></div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Tombol Mulai
+        document.getElementById("tombolMulai").addEventListener("click", mulai);
+
+
+        // Fungsi mulai
+        function mulai() {
+
+            var nama = document.getElementById("nama").value;
+            var kelas = document.getElementById("kelas").value;
+            var pelajaran = document.getElementById("pelajaran").value;
+
+
+            // Mengecek data
+            if (
+                nama.trim() === "" ||
+                kelas.trim() === "" ||
+                pelajaran.trim() === ""
+            ) {
+
+                alert("Isi semua data terlebih dahulu!");
+
+                return;
+            }
+
+
+            // Menampilkan data
+            document.getElementById("tampilNama").textContent = nama;
+
+            document.getElementById("tampilKelas").textContent = kelas;
+
+            document.getElementById("tampilPelajaran").textContent = pelajaran;
+
+
+            var mapel = pelajaran.toLowerCase();
+
+            var materi = "";
+
+
+            // =========================
+            // WEB
+            // =========================
+
+            if (mapel.includes("web")) {
+
+                materi = `
+
+                    <h3>🌐 1. Pengertian Website</h3>
+
+                    <p>
+                    Website adalah kumpulan halaman yang dapat diakses
+                    melalui internet menggunakan browser.
+                    Website dapat digunakan untuk menyampaikan informasi,
+                    pembelajaran, komunikasi, bisnis, dan berbagai layanan.
+                    </p>
+
+
+                    <h3>💻 2. HTML</h3>
+
+                    <p>
+                    HTML atau HyperText Markup Language digunakan untuk
+                    membuat struktur sebuah halaman website.
+                    </p>
+
+                    <p>Contoh elemen HTML:</p>
+
+                    <ul>
+                        <li>&lt;h1&gt; untuk judul</li>
+                        <li>&lt;p&gt; untuk paragraf</li>
+                        <li>&lt;img&gt; untuk gambar</li>
+                        <li>&lt;a&gt; untuk link</li>
+                        <li>&lt;table&gt; untuk tabel</li>
+                        <li>&lt;form&gt; untuk formulir</li>
+                        <li>&lt;input&gt; untuk input data</li>
+                        <li>&lt;button&gt; untuk tombol</li>
+                    </ul>
+
+
+                    <h3>🎨 3. CSS</h3>
+
+                    <p>
+                    CSS atau Cascading Style Sheets digunakan untuk
+                    mengatur tampilan website.
+                    </p>
+
+                    <ul>
+                        <li>Warna</li>
+                        <li>Ukuran tulisan</li>
+                        <li>Background</li>
+                        <li>Jarak</li>
+                        <li>Ukuran elemen</li>
+                        <li>Posisi elemen</li>
+                        <li>Bentuk kotak</li>
+                    </ul>
+
+
+                    <h3>⚙️ 4. JavaScript</h3>
+
+                    <p>
+                    JavaScript digunakan untuk membuat website menjadi
+                    interaktif. JavaScript dapat digunakan untuk tombol,
+                    validasi data, kalkulator, animasi, dan berbagai fungsi
+                    lainnya.
+                    </p>
+
+
+                    <h3>🧩 5. Hubungan HTML, CSS, dan JavaScript</h3>
+
+                    <ol>
+                        <li>HTML membuat struktur website.</li>
+                        <li>CSS mengatur tampilan website.</li>
+                        <li>JavaScript memberikan interaksi.</li>
+                    </ol>
+
+
+                    <h3>🌍 6. Manfaat Website</h3>
+
+                    <ul>
+                        <li>Media pembelajaran.</li>
+                        <li>Media informasi.</li>
+                        <li>Media komunikasi.</li>
+                        <li>Media promosi.</li>
+                        <li>Media bisnis.</li>
+                        <li>Media portfolio.</li>
+                    </ul>
+
+
+                    <h3>🎯 Kesimpulan</h3>
+
+                    <p>
+                    Pembuatan website membutuhkan struktur yang baik,
+                    tampilan yang menarik, dan fungsi yang interaktif.
+                    HTML, CSS, dan JavaScript merupakan teknologi dasar
+                    yang banyak digunakan dalam pembuatan website.
+                    </p>
+                `;
+
+            }
+
+
+            // =========================
+            // PAB
+            // =========================
+
+            else if (mapel.includes("pab")) {
+
+                materi = `
+
+                    <h3>🕌 1. Pengertian PAB</h3>
+
+                    <p>
+                    PAB atau Pendidikan Agama dan Budi Pekerti merupakan
+                    pembelajaran yang bertujuan memberikan pemahaman
+                    mengenai ajaran agama dan membentuk perilaku yang baik.
+                    </p>
+
+
+                    <h3>☪️ 2. Akidah</h3>
+
+                    <p>
+                    Akidah merupakan keyakinan yang menjadi dasar
+                    kehidupan seorang muslim.
+                    </p>
+
+                    <p>Rukun iman terdiri dari:</p>
+
+                    <ol>
+                        <li>Iman kepada Allah SWT.</li>
+                        <li>Iman kepada malaikat.</li>
+                        <li>Iman kepada kitab-kitab Allah.</li>
+                        <li>Iman kepada rasul.</li>
+                        <li>Iman kepada hari akhir.</li>
+                        <li>Iman kepada qada dan qadar.</li>
+                    </ol>
+
+
+                    <h3>📖 3. Al-Qur'an</h3>
+
+                    <p>
+                    Al-Qur'an merupakan kitab suci umat Islam yang menjadi
+                    pedoman dalam kehidupan. Al-Qur'an berisi petunjuk
+                    mengenai keimanan, ibadah, akhlak, dan kehidupan manusia.
+                    </p>
+
+
+                    <h3>🙏 4. Ibadah</h3>
+
+                    <p>
+                    Ibadah merupakan bentuk penghambaan manusia kepada
+                    Allah SWT.
+                    </p>
+
+                    <ul>
+                        <li>Salat</li>
+                        <li>Puasa</li>
+                        <li>Zakat</li>
+                        <li>Berdoa</li>
+                        <li>Membaca Al-Qur'an</li>
+                        <li>Bersedekah</li>
+                    </ul>
+
+
+                    <h3>❤️ 5. Akhlak Terpuji</h3>
+
+                    <p>
+                    Akhlak merupakan perilaku seseorang dalam kehidupan
+                    sehari-hari. Islam mengajarkan umatnya untuk memiliki
+                    akhlak yang baik.
+                    </p>
+
+                    <ul>
+                        <li>Jujur</li>
+                        <li>Amanah</li>
+                        <li>Sabar</li>
+                        <li>Disiplin</li>
+                        <li>Bertanggung jawab</li>
+                        <li>Menghormati orang tua</li>
+                        <li>Menghormati guru</li>
+                        <li>Menyayangi sesama</li>
+                    </ul>
+
+
+                    <h3>🤝 6. Toleransi</h3>
+
+                    <p>
+                    Toleransi adalah sikap menghargai perbedaan yang
+                    ada di masyarakat. Dengan toleransi, kehidupan
+                    dapat menjadi lebih damai dan harmonis.
+                    </p>
+
+
+                    <h3>🏫 7. Penerapan di Sekolah</h3>
+
+                    <ul>
+                        <li>Menghormati guru.</li>
+                        <li>Menghargai teman.</li>
+                        <li>Mengerjakan tugas.</li>
+                        <li>Menjaga kebersihan.</li>
+                        <li>Menaati peraturan sekolah.</li>
+                        <li>Bersikap jujur.</li>
+                    </ul>
+
+
+                    <h3>🎯 Kesimpulan</h3>
+
+                    <p>
+                    Pendidikan agama tidak hanya mempelajari teori,
+                    tetapi juga mengajarkan bagaimana menerapkan nilai
+                    agama dan akhlak yang baik dalam kehidupan sehari-hari.
+                    </p>
+                `;
+
+            }
+
+
+            // =========================
+            // TJKT
+            // =========================
+
+            else if (
+                mapel.includes("tjkt") ||
+                mapel.includes("tjk")
+            ) {
+
+                materi = `
+
+                    <h3>💻 1. Pengertian TJKT</h3>
+
+                    <p>
+                    TJKT adalah Teknik Jaringan Komputer dan Telekomunikasi.
+                    Bidang ini mempelajari komputer, jaringan, internet,
+                    komunikasi data, dan teknologi telekomunikasi.
+                    </p>
+
+
+                    <h3>🌐 2. Jaringan Komputer</h3>
+
+                    <p>
+                    Jaringan komputer adalah hubungan antara dua atau
+                    lebih perangkat yang memungkinkan perangkat tersebut
+                    berkomunikasi dan bertukar data.
+                    </p>
+
+
+                    <h3>📡 3. Jenis Jaringan</h3>
+
+                    <ul>
+                        <li><b>LAN</b> — jaringan dengan wilayah kecil.</li>
+                        <li><b>MAN</b> — jaringan dalam wilayah perkotaan.</li>
+                        <li><b>WAN</b> — jaringan dengan wilayah luas.</li>
+                        <li><b>Internet</b> — jaringan global.</li>
+                    </ul>
+
+
+                    <h3>🔌 4. Perangkat Jaringan</h3>
+
+                    <ul>
+                        <li>Router</li>
+                        <li>Switch</li>
+                        <li>Access Point</li>
+                        <li>Modem</li>
+                        <li>NIC</li>
+                        <li>Kabel jaringan</li>
+                    </ul>
+
+
+                    <h3>🔢 5. IP Address</h3>
+
+                    <p>
+                    IP Address merupakan alamat yang digunakan untuk
+                    mengidentifikasi perangkat dalam sebuah jaringan.
+                    Dengan IP Address, perangkat dapat dikenali dan
+                    berkomunikasi dalam jaringan.
+                    </p>
+
+
+                    <h3>📶 6. Jaringan Wireless</h3>
+
+                    <p>
+                    Wireless merupakan teknologi jaringan yang memungkinkan
+                    perangkat terhubung tanpa menggunakan kabel sebagai
+                    media utama. Salah satu contohnya adalah Wi-Fi.
+                    </p>
+
+
+                    <h3>🧵 7. Kabel Jaringan</h3>
+
+                    <p>
+                    Kabel jaringan digunakan untuk menghubungkan perangkat
+                    dalam jaringan. Salah satu kabel yang sering digunakan
+                    adalah UTP dengan konektor RJ45.
+                    </p>
+
+
+                    <h3>🔐 8. Keamanan Jaringan</h3>
+
+                    <p>
+                    Keamanan jaringan bertujuan melindungi data dan
+                    perangkat dari akses yang tidak diizinkan.
+                    </p>
+
+                    <ul>
+                        <li>Gunakan password yang kuat.</li>
+                        <li>Jangan membagikan password.</li>
+                        <li>Gunakan firewall.</li>
+                        <li>Perbarui sistem secara berkala.</li>
+                        <li>Hindari link mencurigakan.</li>
+                    </ul>
+
+
+                    <h3>🛠️ 9. Troubleshooting</h3>
+
+                    <p>
+                    Troubleshooting adalah proses mencari dan mengatasi
+                    masalah pada perangkat atau jaringan.
+                    </p>
+
+                    <p>
+                    Contohnya ketika komputer tidak terhubung ke internet,
+                    kita dapat memeriksa kabel, koneksi Wi-Fi, router,
+                    dan pengaturan jaringan.
+                    </p>
+
+
+                    <h3>📊 10. Manfaat Jaringan</h3>
+
+                    <ul>
+                        <li>Berbagi data.</li>
+                        <li>Berbagi printer.</li>
+                        <li>Berkomunikasi.</li>
+                        <li>Mengakses internet.</li>
+                        <li>Mendukung kegiatan sekolah.</li>
+                        <li>Mendukung pekerjaan.</li>
+                    </ul>
+
+
+                    <h3>🎯 Kesimpulan</h3>
+
+                    <p>
+                    TJKT mempelajari berbagai teknologi yang berkaitan
+                    dengan komputer, jaringan, internet, dan telekomunikasi.
+                    Pengetahuan tentang perangkat jaringan, IP Address,
+                    keamanan, dan troubleshooting menjadi dasar penting
+                    dalam bidang TJKT.
+                    </p>
+                `;
+
+            }
+
+
+            // =========================
+            // MAPEL LAIN
+            // =========================
+
+            else {
+
+                materi = `
+
+                    <h3>📚 Materi Pembelajaran</h3>
+
+                    <p>
+                    Mata pelajaran <b>${pelajaran}</b> merupakan bagian
+                    dari proses pembelajaran.
+                    </p>
+
+                    <p>
+                    Materi khusus untuk mata pelajaran ini belum tersedia
+                    di website. Silakan pelajari materi sesuai dengan
+                    pembahasan yang diberikan oleh guru.
+                    </p>
+
+                `;
+
+            }
+
+
+            // Menampilkan materi
+            document.getElementById("isiMateri").innerHTML = materi;
+
+
+            // Pindah halaman
+            document.getElementById("form").style.display = "none";
+
+            document.getElementById("hasil").style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+  </html>
